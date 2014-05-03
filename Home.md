@@ -112,7 +112,7 @@ GET `api/Districts`
 
 No auth needed.
 
-Responce:
+Response:
 ```json
 [
 
@@ -157,7 +157,7 @@ GET `api/Info`
 
 No auth needed.
 
-Responce: JSON with HTML string that contains info about project.
+Response: JSON with HTML string that contains info about project.
 
 ---
 
@@ -165,4 +165,4 @@ GET `api/Help`
 
 No auth needed.
 
-Responce: JSON with HTML string that contains information about how to help project.
+Response: JSON with HTML string that contains information about how to help project.
