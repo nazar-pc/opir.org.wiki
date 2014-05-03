@@ -1,5 +1,4 @@
 ## opir.org public API:
----
 
 GET `api/Precincts`
 
@@ -81,6 +80,31 @@ Response:
 * lng - longitude
 * district - precinct district
 * violations - number of violations
+
+---
+
+GET `api/Precincts/{id}/streams`
+
+Where `{id}` is precinct id. No auth needed.
+
+---
+
+POST `api/Precincts/{id}/streams`
+```json
+{
+    "stream_url" : "bla bla bla"
+}
+```
+
+Where `{id}` is precinct id. Auth required.
+
+Response:
+
+```json
+5
+```
+
+`200 OK` and id of created stream or standard error.
 
 ---
 
