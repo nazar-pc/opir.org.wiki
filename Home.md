@@ -152,3 +152,17 @@ Responce:
 * lng - approximate longitude
 
 ---
+
+GET `api/Info`
+
+No auth needed.
+
+Responce: JSON with HTML string that contains info about project.
+
+---
+
+GET `api/Help`
+
+No auth needed.
+
+Responce: JSON with HTML string that contains information about how to help project.
