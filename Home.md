@@ -127,6 +127,7 @@ POST `api/Precincts/{id}/violations`
 ```
 
 Where `{id}` is precinct id. Auth required.
+
 At least one of `text`, `images`, `video` should be non-empty.
 
 Response:
@@ -197,3 +198,32 @@ GET `api/Help`
 No auth needed.
 
 Response: JSON with HTML string that contains information about how to help project.
+
+---
+
+Images uploading:
+
+POST `Plupload`
+
+File should have name `file`, one file per request. Auth required.
+
+Successful response:
+```json
+{
+    "jsonrpc" : "2.0",
+    "result"  : "file url will be here",
+    "id"      : "id"
+}
+```
+
+Error response:
+```json
+{
+    "jsonrpc" : "2.0",
+    "error"   : {
+        "code"    : "400",
+        "message" : "400 File too large"
+    },
+    "id"      : "id"
+}
+```
