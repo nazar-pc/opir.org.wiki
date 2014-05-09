@@ -108,6 +108,37 @@ Response:
 
 ---
 
+GET `api/Precincts/{id}/violations`
+
+Where `{id}` is precinct id. No auth needed.
+
+---
+
+POST `api/Precincts/{id}/violations`
+```json
+{
+    "text" : "bla bla bla",
+    "images" : [
+        "some url",
+        "another url, as much as needed"
+    ],
+    "video" : "https://www.youtube.com/watch?v=txBfhpm1jI0"
+}
+```
+
+Where `{id}` is precinct id. Auth required.
+At least one of `text`, `images`, `video` should be non-empty.
+
+Response:
+
+```json
+5
+```
+
+`200 OK` and id of created violation or standard error.
+
+---
+
 GET `api/Districts`
 
 No auth needed.
