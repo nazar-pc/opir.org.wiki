@@ -1,7 +1,8 @@
 ## opir.org public API:
 
-GET `api/Precincts`
-
+GET `api/Precincts` `?number={number}&page={page}`
+* number - OPTIONAL, number of returned precincts
+* page - OPTIONAL, page from 1 (default) of returned results
 No auth needed.
 
 Response:
