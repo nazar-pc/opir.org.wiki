@@ -186,6 +186,12 @@ Response:
 
 ---
 
+GET `api/Violations` `?number={number}&last_id={last_id}`
+* number - OPTIONAL, number of returned precincts
+* last_id - OPTIONAL, id of last received violation is used to return previous violations without repeating
+
+---
+
 GET `api/Info`
 
 No auth needed.
