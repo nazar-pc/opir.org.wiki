@@ -1,56 +1,125 @@
 ## opir.org public API:
 
-GET `api/Precincts` `?number={number}&page={page}`
+GET `api/Precincts` `?number={number}&page={page}&fields={fields}&flat`
 * number - OPTIONAL, number of returned precincts
 * page - OPTIONAL, page from 1 (default) of returned results
+* fields - OPTIONAL, may contain coma separated list of fields that is necessary to get; available fields are `id,number,address,lat,lng,district,violations`, default value is `id,number,lat,lng,violations`; NOTE: only `violations` field changes with time, all other fields are stable and may be cached for a long time
+* flat - OPTIONAL, changes structure from array of objects to object with arrays that giver significantly smaller resulting JSON size
 No auth needed.
 
 Response:
 ```json
 [
-
-    {
-        "id": "1",
-        "number": "011092",
-        "lat": "44.9737",
-        "lng": "34.0797",
-        "violations": "0"
-    },
-    {
-        "id": "2",
-        "number": "011093",
-        "lat": "44.969",
-        "lng": "34.0806",
-        "violations": "0"
-    },
-    {
-        "id": "3",
-        "number": "011094",
-        "lat": "44.9667",
-        "lng": "34.0802",
-        "violations": "0"
-    },
-    {
-        "id": "4",
-        "number": "011095",
-        "lat": "44.9584",
-        "lng": "34.0748",
-        "violations": "0"
-    },
-    {
-        "id": "5",
-        "number": "011096",
-        "lat": "44.9568",
-        "lng": "34.0825",
-        "violations": "0"
-    }
+  {
+    "id": 1,
+    "number": "011092",
+    "lat": 44.9737,
+    "lng": 34.0797,
+    "violations": 0
+  },
+  {
+    "id": 2,
+    "number": "011093",
+    "lat": 44.969,
+    "lng": 34.0806,
+    "violations": 0
+  },
+  {
+    "id": 3,
+    "number": "011094",
+    "lat": 44.9667,
+    "lng": 34.0802,
+    "violations": 0
+  },
+  {
+    "id": 4,
+    "number": "011095",
+    "lat": 44.9584,
+    "lng": 34.0748,
+    "violations": 0
+  },
+  {
+    "id": 5,
+    "number": "011096",
+    "lat": 44.9568,
+    "lng": 34.0825,
+    "violations": 0
+  }
 ]
+```
+
+Response (flat):
+```json
+{
+  "id": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "number": [
+    "011092",
+    "011093",
+    "011094",
+    "011095",
+    "011096",
+    "011097",
+    "011098",
+    "011099",
+    "011100",
+    "011101"
+  ],
+  "lat": [
+    44.9737,
+    44.969,
+    44.9667,
+    44.9584,
+    44.9568,
+    44.9574,
+    44.9542,
+    44.9471,
+    44.9539,
+    44.9407
+  ],
+  "lng": [
+    34.0797,
+    34.0806,
+    34.0802,
+    34.0748,
+    34.0825,
+    34.0841,
+    34.0818,
+    34.088,
+    34.079,
+    34.0638
+  ],
+  "violations": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}
 ```
 
 * id - precinct id
 * number - precinct number
+* address - string precinct address
 * lat - latitude
 * lng - longitude
+* district - precinct district
 * violations - number of violations
 
 ---
