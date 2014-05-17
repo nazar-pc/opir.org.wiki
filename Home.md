@@ -5,6 +5,7 @@ GET `api/Precincts` `?number={number}&page={page}&fields={fields}&flat`
 * page - OPTIONAL, page from 1 (default) of returned results
 * fields - OPTIONAL, may contain coma separated list of fields that is necessary to get; available fields are `id,number,address,lat,lng,district,violations`, default value is `id,number,lat,lng,violations`; NOTE: only `violations` field changes with time, all other fields are stable and may be cached for a long time
 * flat - OPTIONAL, changes structure from array of objects to object with arrays that giver significantly smaller resulting JSON size
+
 No auth needed.
 
 Response:
@@ -210,7 +211,9 @@ Response:
 
 ---
 
-GET `api/Districts`
+GET `api/Districts` `?fields={fields}`
+
+* fields - OPTIONAL, may contain coma separated list of fields that is necessary to get; available fields are `district,count,lat,lng,violations`, default value is `district,count,lat,lng,violations`; NOTE: only `violations` field changes with time, all other fields are stable and may be cached for a long time
 
 No auth needed.
 
@@ -219,32 +222,32 @@ Response:
 [
 
     {
-        "district": "1",
-        "count": "83",
-        "lat": "44.943931579589844",
-        "lng": "34.08034570533109",
-        "violations": "0"
+        "district": 1,
+        "count": 83,
+        "lat": 44.943931579589844,
+        "lng": 34.08034570533109,
+        "violations": 0
     },
     {
-        "district": "2",
-        "count": "88",
-        "lat": "44.956511367451064",
-        "lng": "34.149921590631656",
-        "violations": "0"
+        "district": 2,
+        "count": 88,
+        "lat": 44.956511367451064,
+        "lng": 34.149921590631656,
+        "violations": 0
     },
     {
-        "district": "3",
-        "count": "163",
-        "lat": "45.60496930549481",
-        "lng": "34.34698462925074",
-        "violations": "0"
+        "district": 3,
+        "count": 163,
+        "lat": 45.60496930549481,
+        "lng": 34.34698462925074,
+        "violations": 0
     },
     {
-        "district": "4",
-        "count": "133",
-        "lat": "45.21994666766403",
-        "lng": "33.468302303687075",
-        "violations": "0"
+        "district": 4,
+        "count": 133,
+        "lat": 45.21994666766403,
+        "lng": 33.468302303687075,
+        "violations": 0
     }
 ]
 ```
@@ -252,6 +255,7 @@ Response:
 * count - number of precincts
 * lat - approximate latitude
 * lng - approximate longitude
+* violations - number of violations on all precincts in district
 
 ---
 
