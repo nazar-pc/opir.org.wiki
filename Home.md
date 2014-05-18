@@ -217,6 +217,8 @@ GET `api/Precincts/search` `?text={text}&coordinates[]={lat}&coordinates[]={lng}
 
 No auth needed.
 
+Output limited to 20 items, if there are more items - they will be truncated.
+
 Response:
 ```json
 [
