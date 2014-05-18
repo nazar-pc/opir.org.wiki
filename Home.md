@@ -211,6 +211,29 @@ Response:
 
 ---
 
+GET `api/Precincts/search` `?text={text}&coordinates[]={lat}&coordinates[]={lng}`
+* text - text string with precinct number or part of address
+* coordinates - OPTIONAL, array of coordinates `[lat, lng]`, is used for precincts ordering, closer precincts on the beginning of list
+
+No auth needed.
+
+Response:
+```json
+[
+  {
+    "id": 13523,
+    "number": "350867",
+    "address": "вул.Маршала Конєва, 6/5, м.Кіровоград, 25031",
+    "lat": 48.5005,
+    "lng": 32.2061,
+    "district": 99,
+    "violations": 0
+  }
+]
+```
+
+---
+
 GET `api/Districts` `?fields={fields}`
 
 * fields - OPTIONAL, may contain coma separated list of fields that is necessary to get; available fields are `district,count,lat,lng,violations`, default value is `district,count,lat,lng,violations`; NOTE: only `violations` field changes with time, all other fields are stable and may be cached for a long time
