@@ -163,9 +163,54 @@ Where `{id}` is precinct id. No auth needed.
 POST `api/Precincts/{id}/streams`
 ```json
 [
-    {
-        "stream_url" : "bla bla bla"
-    }
+  {
+    "id": "1",
+    "precinct": "1",
+    "user": "2",
+    "added": "1400348220",
+    "stream_url": "https://www.youtube.com/watch?v=BUeNFKQ350o",
+    "status": "-1"
+  },
+  {
+    "id": "2",
+    "precinct": "1",
+    "user": "2",
+    "added": "1400348417",
+    "stream_url": "https://www.youtube.com/watch?v=BUeNFKQ350o",
+    "status": "-1"
+  },
+  {
+    "id": "3",
+    "precinct": "1",
+    "user": "2",
+    "added": "1400348567",
+    "stream_url": "https://www.youtube.com/watch?v=BUeNFKQ350o",
+    "status": "-1"
+  },
+  {
+    "id": "4",
+    "precinct": "1",
+    "user": "64",
+    "added": "1400354293",
+    "stream_url": "https://www.youtube.com/watch?v=BUeNFKQ350o",
+    "status": "-1"
+  },
+  {
+    "id": "5",
+    "precinct": "1",
+    "user": "64",
+    "added": "1400354506",
+    "stream_url": "https://www.youtube.com/watch?v=BUeNFKQ350o",
+    "status": "-1"
+  },
+  {
+    "id": "6",
+    "precinct": "1",
+    "user": "64",
+    "added": "1400355068",
+    "stream_url": "https://www.youtube.com/watch?v=BUeNFKQ350o",
+    "status": "-1"
+  }
 ]
 ```
 
