@@ -162,9 +162,11 @@ Where `{id}` is precinct id. No auth needed.
 
 POST `api/Precincts/{id}/streams`
 ```json
-{
-    "stream_url" : "bla bla bla"
-}
+[
+    {
+        "stream_url" : "bla bla bla"
+    }
+]
 ```
 
 Where `{id}` is precinct id. Auth required.
