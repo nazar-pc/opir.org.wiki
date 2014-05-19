@@ -158,33 +158,6 @@ GET `api/Precincts/{id}/streams`
 
 Where `{id}` is precinct id. No auth needed.
 
----
-
-POST `api/Precincts/{id}/streams`
-```json
-{
-    "stream_url" : "https://www.youtube.com/watch?v=BUeNFKQ350o"
-}
-```
-
-Only youtube and ustream links are supported.
-
-Where `{id}` is precinct id. Auth required.
-
-Response:
-
-```json
-5
-```
-
-`200 OK` and id of created stream or standard error.
-
----
-
-GET `api/Precincts/{id}/violations`
-
-Where `{id}` is precinct id. No auth needed.
-
 Response:
 ```json
 [
@@ -241,6 +214,69 @@ Response:
 
 ---
 
+POST `api/Precincts/{id}/streams`
+```json
+{
+    "stream_url" : "https://www.youtube.com/watch?v=BUeNFKQ350o"
+}
+```
+
+Only youtube and ustream links are supported.
+
+Where `{id}` is precinct id. Auth required.
+
+Response:
+
+```json
+5
+```
+
+`200 OK` and id of created stream or standard error.
+
+---
+
+GET `api/Precincts/{id}/violations`
+
+Where `{id}` is precinct id. No auth needed.
+
+Response:
+```json
+[
+  {
+    "id": "1",
+    "precinct": "1",
+    "user": "64",
+    "date": "1400356060",
+    "text": "Some violation",
+    "images": [],
+    "video": "",
+    "status": "-1"
+  },
+  {
+    "id": "2",
+    "precinct": "1",
+    "user": "64",
+    "date": "1400356333",
+    "text": "Some violation",
+    "images": [],
+    "video": "https://videorl",
+    "status": "-1"
+  },
+  {
+    "id": "3",
+    "precinct": "1",
+    "user": "64",
+    "date": "1400356497",
+    "text": "Some violation",
+    "images": [],
+    "video": "https://videorl",
+    "status": "-1"
+  }
+]
+```
+
+---
+
 POST `api/Precincts/{id}/violations`
 ```json
 {
@@ -256,6 +292,8 @@ POST `api/Precincts/{id}/violations`
 Where `{id}` is precinct id. Auth required.
 
 At least one of `text`, `images`, `video` should be non-empty.
+
+Only youtube and ustream video links are supported.
 
 Response:
 
