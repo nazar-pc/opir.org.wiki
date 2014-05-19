@@ -162,6 +162,31 @@ Where `{id}` is precinct id. No auth needed.
 
 POST `api/Precincts/{id}/streams`
 ```json
+{
+    "stream_url" : "https://www.youtube.com/watch?v=BUeNFKQ350o"
+}
+```
+
+Only youtube and ustream links are supported.
+
+Where `{id}` is precinct id. Auth required.
+
+Response:
+
+```json
+5
+```
+
+`200 OK` and id of created stream or standard error.
+
+---
+
+GET `api/Precincts/{id}/violations`
+
+Where `{id}` is precinct id. No auth needed.
+
+Response:
+```json
 [
   {
     "id": "1",
@@ -213,22 +238,6 @@ POST `api/Precincts/{id}/streams`
   }
 ]
 ```
-
-Where `{id}` is precinct id. Auth required.
-
-Response:
-
-```json
-5
-```
-
-`200 OK` and id of created stream or standard error.
-
----
-
-GET `api/Precincts/{id}/violations`
-
-Where `{id}` is precinct id. No auth needed.
 
 ---
 
