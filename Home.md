@@ -1,9 +1,10 @@
 ## opir.org public API:
 
-GET `api/Precincts` `?number={number}&page={page}&fields={fields}&flat`
+GET `api/Precincts` `?number={number}&page={page}&fields={fields}&id={id}&flat`
 * number - OPTIONAL, number of returned precincts
 * page - OPTIONAL, page from 1 (default) of returned results
 * fields - OPTIONAL, may contain coma separated list of fields that is necessary to get; available fields are `id,number,address,lat,lng,district,violations`, default value is `id,number,lat,lng,violations`; NOTE: only `violations` field changes with time, all other fields are stable and may be cached for a long time
+* id - OPTIONAL, contain coma separated list of precincts ids
 * flat - OPTIONAL, changes structure from array of objects to object with arrays that giver significantly smaller resulting JSON size
 
 No auth needed.
