@@ -307,7 +307,7 @@ Response:
 ---
 
 GET `api/Precincts/search` `?text={text}&coordinates[]={lat}&coordinates[]={lng}`
-* text - text string with precinct number or part of address
+* text - text string with precinct number, district number or part of address
 * coordinates - OPTIONAL, array of coordinates `[lat, lng]`, is used for precincts ordering, closer precincts on the beginning of list
 
 No auth needed.
@@ -382,6 +382,7 @@ Response:
 GET `api/Violations` `?number={number}&last_id={last_id}`
 * number - OPTIONAL, number of returned precincts
 * last_id - OPTIONAL, id of last received violation is used to return previous violations without repeating
+* search - OPTIONAL, like `text` parameter in `api/Precincts/search`
 
 ---
 
