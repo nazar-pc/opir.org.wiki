@@ -7,6 +7,9 @@ GET `api/Precincts` `?number={number}&page={page}&fields={fields}&id={id}&flat`
 * id - OPTIONAL, contain coma separated list of precincts ids
 * flat - OPTIONAL, changes structure from array of objects to object with arrays that giver significantly smaller resulting JSON size
 
+NOTE: if `number == 0` then this is CEC
+NOTE: if `number < 1000` then this is district precinct
+
 No auth needed.
 
 Response:
@@ -427,4 +430,21 @@ Error response:
     },
     "id"      : "id"
 }
+```
+
+---
+
+POST `api/Precincts/violations/{id}/feedback`
+```json
+{
+    "value" : "value"
+}
+```
+
+Where `{id}` is violation id and `value` is `1` or `-1` if violation took place or not. Auth required.
+
+Response:
+
+```json
+"ok"
 ```
