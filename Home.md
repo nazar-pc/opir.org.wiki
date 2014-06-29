@@ -448,3 +448,19 @@ Response:
 ```json
 "ok"
 ```
+
+---
+
+GET `api/Versions/districts`
+```json
+1
+```
+Districts version of DB. when version changes list of districts should be reloaded.
+
+---
+
+GET `api/Versions/precincts`
+```json
+2
+```
+Precicnts version of DB. when version changes list of precicnts should be reloaded.
