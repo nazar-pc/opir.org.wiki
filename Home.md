@@ -254,7 +254,9 @@ Response:
     "text": "Some violation",
     "images": [],
     "video": "",
-    "status": "-1"
+    "status": "-1",
+    "location": [],
+    "device_model": ""
   },
   {
     "id": "2",
@@ -264,7 +266,9 @@ Response:
     "text": "Some violation",
     "images": [],
     "video": "https://videorl",
-    "status": "-1"
+    "status": "-1",
+    "location": [44.9407, 34.0638],
+    "device_model": "LG Optimus G e970"
   },
   {
     "id": "3",
@@ -274,7 +278,9 @@ Response:
     "text": "Some violation",
     "images": [],
     "video": "https://videorl",
-    "status": "-1"
+    "status": "-1",
+    "location": [],
+    "device_model": ""
   }
 ]
 ```
@@ -284,12 +290,14 @@ Response:
 POST `api/Precincts/{id}/violations`
 ```json
 {
-    "text" : "bla bla bla",
-    "images" : [
+    "text"         : "bla bla bla",
+    "images"       : [
         "some url",
         "another url, as much as needed"
     ],
-    "video" : "https://www.youtube.com/watch?v=txBfhpm1jI0"
+    "video"        : "https://www.youtube.com/watch?v=txBfhpm1jI0",
+    "location"     : [44.9407, 34.0638],
+    "device_model" : "LG Optimus G e970"
 }
 ```
 
@@ -298,6 +306,9 @@ Where `{id}` is precinct id. Auth required.
 At least one of `text`, `images`, `video` should be non-empty.
 
 Only youtube and ustream video links are supported.
+
+* location - OPTIONAL, array in form [latitude, longitude], 
+* device_model - OPTIONAL, model of device when sending message, usually brand and model of phone or tablet
 
 Response:
 
